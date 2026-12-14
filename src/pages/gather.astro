@@ -5,6 +5,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import UpcomingEvents from '../components/UpcomingEvents.astro';
 import { getHighlightedEvents } from '../lib/events';
+import { SUNDAY_ADDRESS } from '../config/gathering';
 import sundayWelcomeTableBalloonArch from '../assets/images/gather/sunday-welcome-table-balloon-arch.jpg';
 import sundayStudentsEnteringDoorway from '../assets/images/gather/sunday-students-entering-doorway.jpg';
 import sundaySpeakerTitleScreen from '../assets/images/gather/sunday-speaker-title-screen.jpg';
@@ -76,21 +77,14 @@ const structuredData = [
     location: {
       '@type': 'Place',
       name: 'SVC Student Center',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '1700 Duane Ave',
-        addressLocality: 'Santa Clara',
-        addressRegion: 'CA',
-        postalCode: '95054',
-        addressCountry: 'US',
-      },
+      address: SUNDAY_ADDRESS,
     },
     organizer: { '@type': 'Church', name: 'Silicon Valley College Church', url: Astro.site?.href },
   },
 ];
 ---
 
-<BaseLayout title="Gathering | Silicon Valley College Church" description="Join us Sundays at 12 PM in San Jose. A college church gathering young adults and students from across Silicon Valley." structuredData={structuredData}>
+<BaseLayout title="Gathering | Silicon Valley College Church" description="We usually meet Sundays at noon in Santa Clara. Check this week's gathering details and rides for college students across Silicon Valley." structuredData={structuredData}>
   <div class="page-shell">
   <Nav />
   <main id="main-content" class="bg-cream pt-20 md:pt-32 flex-1">
@@ -121,7 +115,7 @@ const structuredData = [
       <div class="info-col" data-animate>
         <div class="info-content">
           <p class="info-lead">
-            SVC usually meets on <strong>Sundays</strong> at the <strong>SVC Student Center</strong>, 1700 Duane Ave, Santa Clara, CA 95054.
+            SVC usually meets <strong>Sundays at noon</strong> at the <strong>SVC Student Center</strong>, 1700 Duane Ave, Santa Clara, CA 95054.
           </p>
           {scheduleExceptions.map((event) => (
             <p class="info-lead"><strong>{event.data.summary}</strong></p>
@@ -136,7 +130,7 @@ const structuredData = [
             class="directions-button"
             id="directions-link"
           >
-            Get Directions
+            {scheduleExceptions.length > 0 ? 'Santa Clara Directions' : 'Get Directions'}
           </a>
         </div>
       </div>
