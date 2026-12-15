@@ -159,6 +159,18 @@ test('UCSC Sunday cards expire without appearing on Gather, other campuses or th
   );
 });
 
+test('an explicit ride pause is campus-specific and expires after the service', async () => {
+  const events = loadEvents([
+    fixture('offsite-service', 'svc', { rideTimes: { sjsu: null } }),
+    fixture('campus-event', 'sjsu', { rideTimes: { ucsc: null } }),
+  ]);
+  const day = new Date('2000-01-11T12:00:00Z');
+  const changes = await events.getRideChanges(day, 'sjsu');
+  assert.deepEqual(changes.map((c) => c.text), ['Tuesday, January 11: no regular rides to Santa Clara.']);
+  assert.deepEqual(await events.getRideChanges(day, 'ucsc'), []);
+  assert.deepEqual(await events.getRideChanges(new Date('2000-01-12T12:00:00Z'), 'sjsu'), []);
+});
+
 test('ride time changes come only from upcoming church-wide events and expire with them', async () => {
   const events = loadEvents([
     fixture('changed-sunday', 'svc', { rideTimes: { sjsu: '3:30 PM' } }),

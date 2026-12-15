@@ -102,7 +102,9 @@ Dated listings live in `src/content/events/` and expire after their `date` (or
 - Standing Sunday ride pickups live in `src/config/rides.ts` and show on that
   campus page; `/gather` links to them. A church-wide event can set
   `rideTimes` (for example `rideTimes: { sjsu: "3:30 PM" }`) for a different
-  pickup time that day. The campus page shows it until the event expires.
+  pickup time that day. Set a campus to `null` to pause its regular rides to
+  Santa Clara, or omit it to keep the usual pickup. The campus page shows the
+  change until the event expires.
 
 Run the placement and expiration regression tests with `npm run test:events`.
 

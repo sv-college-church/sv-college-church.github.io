@@ -68,22 +68,23 @@ export async function getActiveBannerEvent(
   return candidates[0] ?? null;
 }
 
-/** Upcoming church-wide events that change a campus's Sunday ride time. */
+/** Upcoming church-wide events that change or pause a campus's regular rides. */
 export async function getRideChanges(
   now: Date,
   campus: Exclude<EventCampus, 'all' | 'svc'>
-): Promise<{ event: EventEntry; time: string; text: string }[]> {
+): Promise<{ event: EventEntry; time: string | null; text: string }[]> {
   const upcoming = await getUpcomingEvents(now, 'all');
   return upcoming.flatMap((event) => {
     const time = event.data.rideTimes?.[campus];
-    if (!time) return [];
+    if (time === undefined || time === '') return [];
     const day = event.data.date.toLocaleDateString('en-US', {
       weekday: 'long',
       month: 'long',
       day: 'numeric',
       timeZone: 'UTC',
     });
-    return [{ event, time, text: `${day}: rides leave at ${time}.` }];
+    const notice = time === null ? 'no regular rides to Santa Clara' : `rides leave at ${time}`;
+    return [{ event, time, text: `${day}: ${notice}.` }];
   });
 }
 

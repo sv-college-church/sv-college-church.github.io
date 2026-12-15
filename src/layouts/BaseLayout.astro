@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import EventBanner from '../components/EventBanner.astro';
+import { SUNDAY_ADDRESS } from '../config/gathering';
 
 interface Props {
   title: string;
@@ -101,14 +102,7 @@ const extraSchemas = structuredData
         "Christian student clubs",
         "Bible study"
       ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "55 N 7th St",
-        "addressLocality": "San Jose",
-        "addressRegion": "CA",
-        "postalCode": "95112",
-        "addressCountry": "US"
-      },
+      "address": SUNDAY_ADDRESS,
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": "Sunday",

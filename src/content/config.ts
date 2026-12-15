@@ -20,10 +20,9 @@ const events = defineCollection({
     campus: z
       .enum(['all', 'svc', 'sjsu', 'stanford', 'ucsc', 'deanza', 'scu'])
       .default('all'),
-    // Church-wide Sundays only: a different ride pickup time for that day,
-    // shown on the campus page until the event expires.
+    // Omit a campus to keep its usual pickup; null pauses regular rides for the day.
     rideTimes: z
-      .record(z.enum(['sjsu', 'stanford', 'ucsc', 'deanza', 'scu']), z.string())
+      .record(z.enum(['sjsu', 'stanford', 'ucsc', 'deanza', 'scu']), z.string().nullable())
       .optional(),
     bannerStartsAt: z.date().optional(),
     banner: z
