@@ -148,6 +148,9 @@ const structuredData = [
           {rideChanges.map((change) => (
             <p class="fact-body ride-change"><strong>{change.text}</strong></p>
           ))}
+          {rideChanges.some((change) => change.time === null) && (
+            <p class="fact-body ride-change">Need a ride? Ask your mentor or <a href="/connect">contact us</a>.</p>
+          )}
         </div>
       </div>
     </section>

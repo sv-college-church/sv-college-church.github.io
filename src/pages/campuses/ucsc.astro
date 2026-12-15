@@ -299,6 +299,9 @@ const structuredData = [
       {rideChanges.map((change) => (
         <p class="section-note ride-change"><strong>{change.text}</strong></p>
       ))}
+      {rideChanges.some((change) => change.time === null) && (
+        <p class="section-note ride-change">Need a ride? Ask your mentor or <a href="/connect">contact us</a>.</p>
+      )}
 
       <p class="section-note">Check <a href={flyerUrl} target="_blank" rel="noopener noreferrer">Flyer ↗</a> for upcoming Sunday dates and sign-ups.</p>
     </section>

@@ -45,6 +45,9 @@ const bannerPhotos = [
 const upcomingEvents = await getHighlightedEvents();
 const hasUpcoming = upcomingEvents.length > 0;
 const scheduleExceptions = upcomingEvents.filter((event) => event.data.eventType === 'schedule-exception');
+const regularRidesPaused = scheduleExceptions.length > 0 && scheduleExceptions.every(
+  ({ data }) => data.rideTimes?.sjsu === null && data.rideTimes?.ucsc === null
+);
 const pageUrl = new URL('/gather', Astro.site).href;
 
 const structuredData = [
@@ -117,12 +120,21 @@ const structuredData = [
           <p class="info-lead">
             SVC usually meets <strong>Sundays at noon</strong> at the <strong>SVC Student Center</strong>, 1700 Duane Ave, Santa Clara, CA 95054.
           </p>
-          {scheduleExceptions.map((event) => (
-            <p class="info-lead"><strong>{event.data.summary}</strong></p>
+          {scheduleExceptions.map(({ data }, index) => (
+            <p class="info-lead">
+              {data.location && data.url && data.location !== scheduleExceptions[index - 1]?.data.location && (
+                <>We'll meet at <a class="underline" href={data.url}>{data.location}</a> instead:<br /></>
+              )}
+              <strong>{data.summary}</strong>
+            </p>
           ))}
-          <p class="info-lead">
-            Need a ride? See pickup times for <strong><a href="/campuses/sjsu#sunday-rides" class="quiet-link">SJSU</a></strong> and <strong><a href="/campuses/ucsc#sunday-rides" class="quiet-link">UCSC</a></strong>, or ask us on the <strong><a href="/connect" class="quiet-link">Connect page</a></strong>.
-          </p>
+          {regularRidesPaused ? (
+            <p class="info-lead">Regular campus pickups are paused. Need a ride? Ask your mentor or <a class="underline" href="/connect">contact us</a>.</p>
+          ) : (
+            <p class="info-lead">
+              Need a ride? See pickup times for <strong><a href="/campuses/sjsu#sunday-rides" class="quiet-link">SJSU</a></strong> and <strong><a href="/campuses/ucsc#sunday-rides" class="quiet-link">UCSC</a></strong>, or ask us on the <strong><a href="/connect" class="quiet-link">Connect page</a></strong>.
+            </p>
+          )}
           <a
             href="https://www.google.com/maps/search/?api=1&query=SVC+Student+Center,+1700+Duane+Ave,+Santa+Clara,+CA+95054"
             target="_blank"
