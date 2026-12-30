@@ -45,7 +45,10 @@ const bannerPhotos = [
 const upcomingEvents = await getHighlightedEvents();
 const hasUpcoming = upcomingEvents.length > 0;
 const scheduleExceptions = upcomingEvents.filter((event) => event.data.eventType === 'schedule-exception');
-const regularRidesPaused = scheduleExceptions.length > 0 && scheduleExceptions.every(
+const sundayChanges = upcomingEvents.filter(
+  ({ data }) => data.eventType === 'schedule-exception' || data.rideTimes
+);
+const regularRidesPaused = sundayChanges.length > 0 && sundayChanges.every(
   ({ data }) => data.rideTimes?.sjsu === null && data.rideTimes?.ucsc === null
 );
 const pageUrl = new URL('/gather', Astro.site).href;
