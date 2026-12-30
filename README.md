@@ -104,7 +104,8 @@ Dated listings live in `src/content/events/` and expire after their `date` (or
   `rideTimes` (for example `rideTimes: { sjsu: "3:30 PM" }`) for a different
   pickup time that day. Set a campus to `null` to pause its regular rides to
   Santa Clara, or omit it to keep the usual pickup. The campus page shows the
-  change until the event expires.
+  change until the event expires. `/gather` replaces its pickup links with a pause
+  notice while every upcoming Sunday change pauses both SJSU and UCSC.
 
 Run the placement and expiration regression tests with `npm run test:events`.
 
